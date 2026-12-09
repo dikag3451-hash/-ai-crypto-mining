@@ -1,0 +1,10 @@
+{
+  "name": "AI Crypto Mining",
+  "short_name": "AI Mining",
+  "description": "Dashboard pemantauan pasar dan analisis kelayakan mining crypto",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

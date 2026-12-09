@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="Dashboard pemantauan pasar dan analisis kelayakan mining crypto." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>AI Crypto Mining</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">₿</div><div><strong>AI CRYPTO MINING</strong><small>Mining Intelligence · V1.0</small></div></div>
+    <div class="top-actions"><span class="status-dot"></span><span id="connectionLabel">Mode demo</span><button class="icon-button" id="refreshBtn" aria-label="Refresh data" title="Refresh data">↻</button></div>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">DASHBOARD UTAMA</p><h1>Kenali peluangnya.<br><span>Hitung sebelum mining.</span></h1><p class="muted">Pantau harga crypto dan hitung estimasi kelayakan perangkat. AI hanya memberi rekomendasi; keputusan tetap di tangan Anda.</p></div>
+      <div class="brain-art" aria-hidden="true">◈</div>
+    </section>
+    <section class="notice"><strong>Mode pemantauan — mining belum aktif.</strong><span>Aplikasi ini tidak menambang crypto dan tidak menghasilkan saldo. Hindari layanan yang menjanjikan keuntungan pasti.</span></section>
+    <section class="section-head"><div><p class="eyebrow">MARKET WATCH</p><h2>Harga aset crypto</h2></div><span class="muted tiny" id="updatedAt">Belum diperbarui</span></section>
+    <section class="coin-grid" id="coinGrid">
+      <article class="coin-card"><div class="coin-top"><span class="coin-icon btc">₿</span><span class="coin-symbol">BTC</span></div><strong class="coin-price">Memuat…</strong><span class="coin-sub">Bitcoin · bukan bukti hasil mining</span></article>
+      <article class="coin-card"><div class="coin-top"><span class="coin-icon eth">◆</span><span class="coin-symbol">ETH</span></div><strong class="coin-price">Memuat…</strong><span class="coin-sub">Ethereum · staking, bukan mining</span></article>
+      <article class="coin-card"><div class="coin-top"><span class="coin-icon xmr">ɱ</span><span class="coin-symbol">XMR</span></div><strong class="coin-price">Memuat…</strong><span class="coin-sub">Monero · CPU / RandomX</span></article>
+      <article class="coin-card"><div class="coin-top"><span class="coin-icon ltc">Ł</span><span class="coin-symbol">LTC</span></div><strong class="coin-price">Memuat…</strong><span class="coin-sub">Litecoin · Scrypt ASIC</span></article>
+      <article class="coin-card"><div class="coin-top"><span class="coin-icon rvn">R</span><span class="coin-symbol">RVN</span></div><strong class="coin-price">Memuat…</strong><span class="coin-sub">Ravencoin · GPU</span></article>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">PROFITABILITY LAB</p><h2>Kalkulator kelayakan mining</h2></div></section>
+    <section class="calculator panel">
+      <div class="form-grid">
+        <label>Jenis perangkat<select id="hardware"><option value="cpu">CPU (contoh: RandomX)</option><option value="gpu">GPU (algoritma sesuai koin)</option><option value="asic">ASIC (algoritma sesuai mesin)</option></select></label>
+        <label>Daya perangkat (Watt)<input id="watts" type="number" min="0" value="0" /></label>
+        <label>Tarif listrik (Rp/kWh)<input id="electricity" type="number" min="0" value="0" placeholder="Masukkan tarif listrik" /></label>
+        <label>Estimasi pendapatan kotor/hari (Rp)<input id="revenue" type="number" min="0" value="0" placeholder="Isi dari kalkulator/pool tepercaya" /></label>
+        <label>Biaya pool & lain-lain/hari (Rp)<input id="fees" type="number" min="0" value="0" /></label>
+      </div>
+      <div class="calc-result"><div><span class="muted tiny">Estimasi biaya listrik / hari</span><strong id="powerCost">Rp0</strong></div><div><span class="muted tiny">Estimasi hasil bersih / hari</span><strong id="netResult">Rp0</strong></div><span class="pill neutral" id="verdict">Data belum lengkap</span></div>
+      <p class="tiny muted">Rumus: (Watt ÷ 1.000) × 24 jam × tarif listrik. Pendapatan kotor wajib berasal dari estimasi hashrate, algoritma, pool, dan jaringan yang sesuai dengan perangkat Anda. Kalkulator ini tidak mengarang pendapatan.</p>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">AI ADVISOR</p><h2>Rekomendasi awal</h2></div></section>
+    <section class="panel advisor" id="advisor">
+      <div class="advisor-icon">✦</div><div><strong>Belum ada perangkat untuk dinilai</strong><p class="muted">Karena perangkat dan tarif listrik belum ditentukan, AI belum dapat menyatakan koin mana yang menguntungkan. BTC memerlukan ASIC kompetitif; ETH tidak bisa ditambang; CPU/GPU hanya layak dinilai setelah model perangkat dan biaya listrik diketahui.</p></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">ROADMAP</p><h2>Langkah berikutnya</h2></div></section>
+    <section class="roadmap panel">
+      <div class="road-step done"><span>1</span><div><strong>Dashboard & pemantauan harga</strong><small>Fondasi aplikasi V1.0</small></div><b>●</b></div>
+      <div class="road-step"><span>2</span><div><strong>Input spesifikasi perangkat</strong><small>Hashrate, konsumsi daya, tarif listrik</small></div><b>○</b></div>
+      <div class="road-step"><span>3</span><div><strong>Integrasi data mining & pool</strong><small>Validasi algoritma, reward, difficulty, fee</small></div><b>○</b></div>
+      <div class="road-step"><span>4</span><div><strong>Rekomendasi AI dan persetujuan manual</strong><small>Tidak menjalankan miner tanpa persetujuan</small></div><b>○</b></div>
+      <div class="road-step"><span>5</span><div><strong>Wallet read-only</strong><small>Alamat publik saja; private key/seed phrase tidak diminta</small></div><b>○</b></div>
+    </section>
+    <footer>AI Crypto Mining V1.0 · Prototype gratis · Data pasar melalui CoinGecko public API bila tersedia · Bukan nasihat investasi.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
